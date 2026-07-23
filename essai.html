@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>AutoCorrect — page d'essai</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { max-width: 620px; margin: 0 auto; padding: 46px 22px 120px;
+    font: 15px/1.6 -apple-system, "Segoe UI", Roboto, system-ui, sans-serif;
+    background: #fbfbfd; color: #101014; }
+  h1 { font-size: 21px; letter-spacing: -.015em; margin: 0 0 4px; }
+  p.sous { margin: 0 0 26px; opacity: .55; font-size: 13.5px; }
+  h2 { font-size: 12px; text-transform: uppercase; letter-spacing: .07em;
+    opacity: .45; margin: 26px 0 8px; font-weight: 600; }
+  textarea, input, .zone {
+    width: 100%; box-sizing: border-box; font: inherit;
+    padding: 12px 14px; border: 1px solid rgba(0,0,0,.16); border-radius: 10px;
+    background: #fff; color: inherit; resize: vertical;
+  }
+  textarea { min-height: 96px; }
+  .zone { min-height: 76px; }
+  ol { padding-left: 20px; font-size: 13.5px; opacity: .75; }
+  li { margin: 5px 0; }
+  code { background: rgba(0,0,0,.07); border-radius: 4px; padding: 1px 5px; font-size: .9em; }
+  @media (prefers-color-scheme: dark) {
+    body { background: #1a1a1c; color: #f2f2f7; }
+    textarea, input, .zone { background: #262629; border-color: rgba(255,255,255,.16); }
+    code { background: rgba(255,255,255,.13); }
+  }
+</style>
+</head>
+<body>
+  <h1>Page d'essai</h1>
+  <p class="sous">Écris ici pour vérifier que tout fonctionne.</p>
+
+  <ol>
+    <li>Tape <code>bonjo</code> → la barre propose <em>bonjour</em>, <kbd>Tab</kbd> l'insère.</li>
+    <li>Tape <code>magazin</code> puis un espace → il devient <em>magasin</em>.</li>
+    <li>Tape <code>tres</code> puis un espace → il devient <em>très</em>.</li>
+    <li>Tape <code>je peu</code> puis un espace → <em>je peux</em>. Pareil avec <code>tu mange</code>, <code>nous mange</code>.</li>
+    <li>Tape <code>ca</code> puis un espace → <em>ça</em>.</li>
+    <li>Tape <code>les voiture</code> → <em>les voitures</em>. Et <code>cest bon</code> → <em>c'est bon</em>.</li>
+    <li>Toute la phrase : <code>tu t'est dis quoi la dernière fois que tu mas vu</code>.</li>
+    <li>Tape <code>jlai</code> puis un espace → <em>je l'ai</em>. Pareil avec <code>jsuis</code>, <code>jtaime</code>, <code>jnai</code>.</li>
+    <li>Tape <code>discord</code> ou <code>skins</code> → non touchés : ils sont protégés.</li>
+    <li>Tape <code>valo</code> puis un espace → <em>Valorant</em>. Pareil avec <code>fn</code>, <code>mc</code>, <code>r6</code>.</li>
+    <li>Tape <code>salut comme nça va</code> → l'espace mal placée est rattrapée.</li>
+    <li>Si un mot est corrigé à tort, clique sur <strong>toujours</strong> dans la barre : il ne le sera plus jamais.</li>
+    <li>Juste après une correction, <kbd>Retour arrière</kbd> remet ton mot d'origine.</li>
+  </ol>
+
+  <h2>Zone de texte</h2>
+  <textarea placeholder="Salut ! Je vais au magasin…"></textarea>
+
+  <h2>Champ simple</h2>
+  <input type="text" placeholder="Une ligne">
+
+  <h2>Zone riche (contenteditable)</h2>
+  <div class="zone" contenteditable="true"></div>
+
+  <script src="content.js"></script>
+</body>
+</html>

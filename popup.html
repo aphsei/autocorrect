@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<style>
+  :root { color-scheme: light dark; }
+  body {
+    width: 268px; margin: 0; padding: 16px 16px 12px;
+    font: 13.5px/1.45 -apple-system, "Segoe UI", Roboto, system-ui, sans-serif;
+    background: #fbfbfd; color: #101014;
+  }
+  h1 { margin: 0 0 2px; font-size: 14.5px; font-weight: 650; letter-spacing: -.01em; }
+  p.sous { margin: 0 0 14px; font-size: 11.5px; opacity: .55; }
+  label {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 10px; padding: 9px 0; cursor: pointer;
+    border-top: .5px solid rgba(0,0,0,.1);
+  }
+  label span small { display: block; font-size: 11px; opacity: .5; font-weight: 400; }
+  label span { font-weight: 500; }
+  input[type=checkbox] { appearance: none; margin: 0; flex: none;
+    width: 40px; height: 24px; border-radius: 12px; background: rgba(0,0,0,.16);
+    position: relative; cursor: pointer; transition: background .18s; }
+  input[type=checkbox]::after { content: ""; position: absolute; top: 2px; left: 2px;
+    width: 20px; height: 20px; border-radius: 50%; background: #fff;
+    box-shadow: 0 1px 3px rgba(0,0,0,.3); transition: transform .18s; }
+  input[type=checkbox]:checked { background: #34c759; }
+  input[type=checkbox]:checked::after { transform: translateX(16px); }
+  input[type=checkbox]:focus-visible { outline: 2px solid #0a7cff; outline-offset: 2px; }
+  .etat { font-size: 11.5px; font-weight: 500; padding: 8px 11px; border-radius: 8px;
+    margin-bottom: 14px; background: rgba(0,0,0,.05); }
+  .etat.ok { background: rgba(52,199,89,.14); color: #1a7f37; }
+  .etat.ko { background: rgba(255,159,10,.16); color: #9a5b00; }
+  @media (prefers-color-scheme: dark) {
+    .etat.ok { color: #4ade80; } .etat.ko { color: #fbbf24; }
+  }
+  .aide { margin-top: 12px; padding-top: 11px; border-top: .5px solid rgba(0,0,0,.1);
+    font-size: 11.5px; opacity: .62; }
+  .aide kbd { font: inherit; font-weight: 600; background: rgba(0,0,0,.07);
+    border-radius: 4px; padding: 1px 5px; }
+  a { color: #0a7cff; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  @media (prefers-color-scheme: dark) {
+    body { background: #1e1e21; color: #f2f2f7; }
+    label, .aide { border-color: rgba(255,255,255,.12); }
+    input[type=checkbox] { background: rgba(255,255,255,.2); }
+    .aide kbd { background: rgba(255,255,255,.14); }
+  }
+</style>
+</head>
+<body>
+  <h1>AutoCorrect</h1>
+  <p class="sous">Propositions et correction dans les champs de texte.</p>
+
+  <div class="etat" id="etat">Vérification…</div>
+
+  <label>
+    <span>Activer<small>sur tous les sites</small></span>
+    <input type="checkbox" id="actif">
+  </label>
+  <label>
+    <span>Propositions<small>barre au-dessus du curseur</small></span>
+    <input type="checkbox" id="suggestions">
+  </label>
+  <label>
+    <span>Correction<small>à l'espace ou à la ponctuation</small></span>
+    <input type="checkbox" id="correction">
+  </label>
+
+  <label>
+    <span>Petits mots<small>ou/où, la/là, a/à selon le contexte</small></span>
+    <input type="checkbox" id="homophones">
+  </label>
+
+  <label>
+    <span>Conjugaison<small>je peu → je peux, tu mange → tu manges</small></span>
+    <input type="checkbox" id="conjugaison">
+  </label>
+
+  <label>
+    <span>Accord en nombre<small>les voiture → les voitures</small></span>
+    <input type="checkbox" id="pluriel">
+  </label>
+
+  <div class="aide">
+    <kbd>Tab</kbd> accepte la proposition · <kbd>↩</kbd> après une correction la refuse.<br>
+    <a href="options.html" target="_blank">Mes mots</a> ·
+    <a href="essai.html" target="_blank">Page d'essai</a>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

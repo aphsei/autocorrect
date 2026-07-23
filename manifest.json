@@ -1,0 +1,55 @@
+{
+  "manifest_version": 3,
+  "name": "AutoCorrect",
+  "version": "2.0",
+  "description": "Correction automatique et suggestions de mots en français, dans tous les champs de texte.",
+  "permissions": [
+    "storage",
+    "activeTab"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "AutoCorrect",
+    "default_icon": {
+      "16": "icones/16.png",
+      "48": "icones/48.png",
+      "128": "icones/128.png"
+    }
+  },
+  "icons": {
+    "16": "icones/16.png",
+    "48": "icones/48.png",
+    "128": "icones/128.png"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": true,
+      "match_about_blank": true
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "dico.txt",
+        "conj.txt"
+      ],
+      "matches": [
+        "<all_urls>"
+      ]
+    }
+  ],
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  }
+}
